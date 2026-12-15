@@ -40,6 +40,7 @@ Thumbs.db
 
 # --- Dev diary and local scratch (.dev/DIARY.md): never committed, by design ---
 .dev/
+BLIP.md
 
 # --- Secrets and machine-local config. NEVER commit these. ---
 # Real values live in Windows Credential Manager; code reads them from the environment.

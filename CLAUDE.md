@@ -1,49 +1,18 @@
-# sidemic — CLAUDE.md
+# SideMic setup for coding agents
 
-> **Project canon.** Read this first; `AGENTS.md` beside it only points back here.
-> Scaffolded 2026-12-15 by `New-Project.ps1`. Every `TBD` below is a placeholder written on
-> purpose — it is wrong until you replace it, so it can never be mistaken for a fact.
+When someone asks you to set up this repo, get them to a working headphone preview. Use the local machine's OS and the latest release. No GitHub account, Python, bot token or AI API key is required.
 
-## What this is
+1. Verify 64-bit Windows. On other operating systems, explain that the current mixer is Windows-only. Avoid changing system-wide audio defaults.
+2. Use [the latest release](https://github.com/TerraByte-Dev/sidemic/releases/latest). Download `SideMic-Windows-x64.zip` and `SHA256SUMS.txt` to a fresh folder under the user's local app data. Check the ZIP with `Get-FileHash -Algorithm SHA256` against the entry for its exact filename. Stop on mismatch. Extract everything together. Leave existing installs intact. Alternatively build a checkout with `.\build.ps1 -Test`.
+3. Check active audio endpoints with `Get-PnpDevice -Class AudioEndpoint -PresentOnly`. Look for a physical mic, headphones, CABLE Input and CABLE Output. If either cable end is absent, point to [VB-Audio](https://vb-audio.com/Cable/) for the standard VB-CABLE driver. Its setup and reboot are user steps. The app can preview locally now.
+4. Launch SideMic.exe without elevation. The release is unsigned. Respect OS prompts. Identify the installed folder and tell the user to choose headphones and click Preview. Opening the app leaves the mic and agent access off.
+5. Explain the live route in [README.md](README.md). A setup request alone does not authorize starting live capture, switching a call or sending speech. When the user wants to go live, the mix needs the real microphone and CABLE Input. The receiving app needs CABLE Output as its microphone. Keep playback on headphones.
+6. When asked to speak, use the enabled local sender from the extracted directory, for example `.\say.exe 'Hello from SideMic.'`. Pass text as a single literal argument. Never evaluate text as a command. A busy or closed route rejects the line. Restore the call app's original mic before ending the mix.
 
-TBD — one paragraph. What it does, who it is for, and what "done" looks like.
+## Development
 
-## Where it sits
-
-- **Room:** `02-activeDevelopment/` — pre-ship. Its row in the portfolio index reads `building`.
-- **Graduation:** it moves to `06-library/` exactly once, when it ships something real, via
-  `04-utilities/Graduate.ps1 -Name sidemic`. Nothing moves back.
-- **Next action is not in this file.** Keep it wherever you already track next-actions — an
-  issue tracker, a `BLIP.md`, a TODO at the top of the code. A second hand-kept next-action
-  field would be a second source of truth, and the stale one is the one someone reads.
-
-## How to run it
-
-```
-TBD — the exact commands, from a fresh clone.
-```
-
-## Layout
-
-| Path | Holds |
-|------|-------|
-| `docs/` | design notes and decisions; `origin.md` if this came from a brainstorm note |
-| `BLIP.md` | *(optional)* per-project state — status, horizon, task queue, session log. Written by the RADAR tool if you use it; delete this row if you don't. |
-
-Add a row per top-level folder as they appear. A layout table nobody can trust is worse than none.
-
-## Decisions
-
-Append-only. One line each: what was decided, and the fact that would have to change to undo it.
-
-- 2026-12-15 — born via `New-Project.ps1`. Git repo and first commit exist before any code does.
-
-## Conventions
-
-- **A remote before the second commit.** A repo that lives only on this disk is not backed up.
-- Track the program and the checks that prove it works; ignore its inputs and outputs.
-  **Tests are never gitignored.** Full rules: `03-resources/project-git-hygiene.md` in the
-  portfolio.
-- Every excluded path in `.gitignore` carries a comment saying what it holds and how to
-  regenerate it.
-- Close a session clean: `git status --porcelain -uall` returns nothing, and it is pushed.
+- `src/Audio.cs` holds the mixer and device routes. Headphone output never gets the microphone.
+- `src/App.cs` and `src/Main.xaml` implement the WPF window. Live routing and local agent access must start disabled.
+- `src/Agent.cs` and `cli/Say.cs` implement the opt-in local pipe. Keep the same-user restriction and short line limit.
+- `tests/Checks.cs` runs via `.\build.ps1 -Test`. The optional hardware test `.\dist\Checks.exe --idle-cable-test` opens the default physical mic and sends audio to CABLE Input. Only run it with an unused cable and no live listeners.
+- Keep release files free of personal configuration, logs and captured audio.
