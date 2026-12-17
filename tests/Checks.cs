@@ -44,9 +44,10 @@ class Checks {
     }
     static void PipeCheck() {
         string heard = null;
+        var say = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "say.exe");
         var ui = Dispatcher.CurrentDispatcher;
         using (var agent = new Agent(ui, s=>{ heard=s; return "Accepted"; })) {
-            var process = Process.Start(new ProcessStartInfo("dist/say.exe", "Signal check") {
+            var process = Process.Start(new ProcessStartInfo(say, "Signal check") {
                 UseShellExecute=false, CreateNoWindow=true });
             var watch = Stopwatch.StartNew();
             while (!process.HasExited && watch.ElapsedMilliseconds < 6000) {
@@ -55,7 +56,7 @@ class Checks {
             }
             Check(process.HasExited && process.ExitCode == 0 && heard=="Signal check","agent accepts one local line");
         }
-        var off = Process.Start(new ProcessStartInfo("dist/say.exe","Test") {UseShellExecute=false,CreateNoWindow=true});
+        var off = Process.Start(new ProcessStartInfo(say,"Test") {UseShellExecute=false,CreateNoWindow=true});
         Check(off.WaitForExit(5000) && off.ExitCode==1,"disabled agent fails closed");
     }
 
