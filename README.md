@@ -21,7 +21,8 @@
   <a href="#connect-a-call">Connect a call</a> ·
   <a href="#let-your-agent-talk">Let your agent talk</a> ·
   <a href="#sound-and-compatibility">Compatibility</a> ·
-  <a href="#build-from-source">Build</a>
+  <a href="#build-from-source">Build</a> ·
+  <a href="https://discord.gg/MXBYHMpWk8">Discord</a>
 </p>
 
 <p align="center">
@@ -87,6 +88,8 @@ The sender accepts one line up to 240 characters. Exit code 0 means accepted for
 - **Windows x64**, .NET Framework 4.8 and a standard VB-CABLE endpoint. No Python, GPU, subscription or API key required. This release is unsigned.
 - Choose **CABLE Output** wherever you normally select a mic, such as Discord, a meeting app, OBS or a game. The app must support virtual microphones. Compatibility varies by app.
 - No cable listed? Restart Windows after the driver install, use the standard cable device names and click **Refresh**. If the audio device disconnects, switch your call back to the real mic first.
+
+Still silent? [Ask in the Discord](https://discord.gg/MXBYHMpWk8).
 
 ## Architecture
 
